@@ -3,10 +3,9 @@ import numpy as np
 import pickle
 import gradio as gr
 
-#load
+# load
 with open('medical_charge_model.pkl', 'rb') as f:
     model = pickle.load(f)
-
 
 def predict_charge(age, sex, bmi, children, smoker, region):
     input_df = pd.DataFrame([
@@ -24,7 +23,8 @@ inputs = [
     gr.Number(label='BMI'),
     gr.Number(label='Number of Children'),
     gr.Radio(choices=['yes', 'no'], label='Smoker'),
-    gr.Dropdown(choices=['northeast', 'northwest', 'southeast', 'southwest'], label='Region'),
+    gr.Dropdown(choices=['northeast', 'northwest',
+                'southeast', 'southwest'], label='Region'),
 ]
 
 # Custom CSS to center the description
