@@ -6,6 +6,10 @@ A machine learning application that predicts medical insurance charges based on 
 
 [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/habib-153/Medical-Charge-Predictor)
 
+## Notebook
+
+[![Open in Colab](https://img.shields.io/badge/Open%20in-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/1WR1ABzyeD5iQexyAYMtZ1HvirrbwTOpx?usp=sharing)
+
 ## Dataset
 
 [![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Dataset-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/mirichoi0218/insurance)
@@ -66,6 +70,20 @@ The application will start on `http://127.0.0.1:7860`
 ## Model Information
 
 The prediction model is trained using Gradient Boosting algorithm on insurance dataset containing demographic and health-related features. The model is saved as `medical_charge_model.pkl`.
+
+### Model Selection
+
+Multiple machine learning models were tested and compared. Gradient Boosting was selected as the final model due to its superior performance:
+
+| Model | MAE | RMSE | R2 Score |
+|-------|-----|------|----------|
+| **Gradient Boosting** | **2296.42** | **4215.67** | **0.8714** |
+| Stacking Regressor | 2273.47 | 4245.41 | 0.8696 |
+| Voting Regressor | 2593.12 | 4349.38 | 0.8631 |
+| Random Forest | 2569.19 | 4742.41 | 0.8372 |
+| Linear Regression | 3864.02 | 5564.34 | 0.7759 |
+
+Gradient Boosting achieved the best balance with the lowest RMSE and highest R² score, making it ideal for accurate medical charge predictions.
 
 ## Files Structure
 
