@@ -1,7 +1,7 @@
-import gradio as gr
 import pandas as pd
 import numpy as np
 import pickle
+import gradio as gr
 
 #load
 with open('medical_charge_model.pkl', 'rb') as f:
@@ -27,12 +27,21 @@ inputs = [
     gr.Dropdown(choices=['northeast', 'northwest', 'southeast', 'southwest'], label='Region'),
 ]
 
+# Custom CSS to center the description
+custom_css = """
+    .gradio-container .prose p {
+        text-align: center;
+    }
+"""
+
 app = gr.Interface(
     fn=predict_charge,
     inputs=inputs,
     outputs=gr.Textbox(label="Predicted Medical Charge"),
     title="Medical Charge Predictor",
-    description="Predict the medical insurance charge based on demographic and health-related features."
+    description="Predict the medical insurance charge based on demographic and health-related features.",
+    css=custom_css
 )
 
-app.launch()
+if __name__ == "__main__":
+    app.launch()
