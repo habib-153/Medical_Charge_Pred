@@ -75,13 +75,13 @@ The prediction model is trained using Gradient Boosting algorithm on insurance d
 
 Multiple machine learning models were tested and compared. Gradient Boosting was selected as the final model due to its superior performance:
 
-| Model | MAE | RMSE | R2 Score |
-|-------|-----|------|----------|
+| Model                 | MAE         | RMSE        | R2 Score   |
+| --------------------- | ----------- | ----------- | ---------- |
 | **Gradient Boosting** | **2296.42** | **4215.67** | **0.8714** |
-| Stacking Regressor | 2273.47 | 4245.41 | 0.8696 |
-| Voting Regressor | 2593.12 | 4349.38 | 0.8631 |
-| Random Forest | 2569.19 | 4742.41 | 0.8372 |
-| Linear Regression | 3864.02 | 5564.34 | 0.7759 |
+| Stacking Regressor    | 2273.47     | 4245.41     | 0.8696     |
+| Voting Regressor      | 2593.12     | 4349.38     | 0.8631     |
+| Random Forest         | 2569.19     | 4742.41     | 0.8372     |
+| Linear Regression     | 3864.02     | 5564.34     | 0.7759     |
 
 Gradient Boosting achieved the best balance with the lowest RMSE and highest R² score, making it ideal for accurate medical charge predictions.
 
